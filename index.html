@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Happy Birthday 🎂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+  <audio id="bgm" loop preload="auto"></audio>
+  <button class="music hidden" id="musicBtn" aria-label="music on/off">🔊</button>
+  <div id="wish"><p>Close your eyes<br>&amp; make a wish</p></div>
+
+  <!-- 0: Intro -->
+  <section class="stage active" id="s0">
+    <h1 class="big">Happy Birthday,<br><span class="name"></span></h1>
+    <div class="intro" id="intro">🧸🎂🐼</div>
+    <p class="ask">Are you excited for what's next?</p>
+    <div class="row">
+      <button class="next" id="yes">Yes!</button>
+      <button class="next ghost" id="no">No</button>
+    </div>
+  </section>
+
+  <!-- 1: Balloons -->
+  <section class="stage" id="s1">
+    <h1>Pop all 4 balloons</h1>
+    <div class="balloons" id="balloons">
+      <button class="balloon b1" aria-label="balloon"></button>
+      <button class="balloon b2" aria-label="balloon"></button>
+      <button class="balloon b3" aria-label="balloon"></button>
+      <button class="balloon b4" aria-label="balloon"></button>
+    </div>
+  </section>
+
+  <!-- 2: Candle -->
+  <section class="stage" id="s2">
+    <h1>Blow the candle, <span class="name"></span></h1>
+    <button class="cake" id="cake" aria-label="blow the candle">
+      <div class="flame"></div><div class="wick"></div>
+      <div class="icing"></div><div class="sponge"></div><div class="plate"></div>
+    </button>
+    <p class="hint">Tap to blow the candle</p>
+  </section>
+
+  <!-- 3: Bouquet -->
+  <section class="stage" id="s3">
+    <h1>Your Rose Bouquet 🌹</h1>
+    <button class="bouquet" id="bouquet" aria-label="next">💐</button>
+  </section>
+
+  <!-- 4: Photos -->
+  <section class="stage" id="s4">
+    <h1>Some Sweet Moments</h1>
+    <p class="hint">(Swipe the cards)</p>
+    <div class="deck" id="deck"></div>
+    <button class="next hidden" id="photosDone">Continue</button>
+  </section>
+
+  <!-- 5: Envelope + letter -->
+  <section class="stage" id="s5">
+    <h1>A Message From My Heart</h1>
+    <p class="hint" id="envHint">Tap the envelope to open</p>
+    <div class="envelope" id="envelope">
+      <div class="env-back"></div>
+      <div class="flap"></div>
+      <div class="pocket"></div>
+    </div>
+    <div class="letter hidden" id="letter">
+      <span class="tap-hint hidden" id="tapHint">Tap here →</span>
+      <button class="heart hidden" id="msgDone" aria-label="continue">♥</button>
+      <div class="paper" id="paper"><p id="typed"></p></div>
+    </div>
+  </section>
+
+  <!-- 6: Gift -->
+  <section class="stage" id="s6">
+    <h1 id="giftTitle">One Last Thing...</h1>
+    <p class="hint" id="giftHint">Tap the gift</p>
+    <button class="gift" id="gift" aria-label="open gift">🎁</button>
+    <div class="final hidden" id="final">
+      <div class="final-img" id="finalImg">🐰🎁🐻</div>
+      <p class="love">Lots of love for you ❤️</p>
+      <p class="sub"></p>
+      <button class="next" id="replay">↻ Replay</button>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+:root{
+  --rose:#c2185b; --ink:#6b1237; --cream:#fff7e6; --gold:#c9a227;
+  --serif:'Playfair Display',Georgia,serif; --hand:'Caveat','Comic Sans MS',cursive;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:var(--serif);color:var(--ink);overflow:hidden;
+  background:linear-gradient(180deg,#fbf1e4 0%,#f9d5e2 100%)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+.stage{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;
+  justify-content:center;gap:1.2rem;padding:1.5rem;text-align:center}
+.stage.active{display:flex;animation:fade .6s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+h1{font-size:clamp(1.3rem,5vw,1.9rem);color:var(--rose);font-weight:600}
+h1.big{font-size:clamp(1.8rem,7vw,2.6rem);line-height:1.25;color:var(--ink)}
+.name{text-transform:uppercase;letter-spacing:.03em}
+.hint{font-size:.85rem;opacity:.65}
+.hidden{display:none!important}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.next{background:var(--rose);color:#fff;padding:.75rem 2rem;border-radius:999px;font-size:1rem;box-shadow:0 6px 16px #c2185b55}
+.next.ghost{background:#fff;color:var(--rose);box-shadow:0 4px 12px #0002;transition:transform .25s}
+.row{display:flex;gap:1rem}
+.ask{font-size:.95rem;font-style:italic}
+.intro{font-size:4.5rem;animation:sway 3s ease-in-out infinite}
+.intro img{width:min(260px,70vw);border-radius:12px}
+@keyframes sway{50%{transform:rotate(3deg) translateY(-6px)}}
+
+/* Balloons */
+.balloons{position:relative;width:min(320px,92vw);height:340px}
+.balloon{position:absolute;width:64px;height:80px;border-radius:50% 50% 48% 48%;
+  animation:float 3s ease-in-out infinite;box-shadow:inset -6px -8px 12px #0001}
+.balloon::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:60px;background:#0003}
+.b1{background:radial-gradient(circle at 35% 30%,#e3f2fd,#90caf9);left:8%;top:6%}
+.b2{background:radial-gradient(circle at 35% 30%,#fff,#f8bbd0);left:62%;top:2%;animation-delay:.4s}
+.b3{background:radial-gradient(circle at 35% 30%,#e8f5e9,#81c784);left:18%;top:50%;animation-delay:.8s}
+.b4{background:radial-gradient(circle at 35% 30%,#ede7f6,#9575cd);left:64%;top:48%;animation-delay:1.2s}
+@keyframes float{50%{transform:translateY(-12px)}}
+.balloon.pop{animation:pop .25s forwards;pointer-events:none}
+@keyframes pop{to{transform:scale(1.7);opacity:0}}
+.word{position:absolute;font-family:var(--hand);font-size:2rem;font-weight:700;color:var(--rose);
+  animation:fade .5s ease}
+
+/* Cake */
+.cake{position:relative;width:200px;height:200px}
+.cake>div{position:absolute;left:50%;transform:translateX(-50%)}
+.plate{bottom:0;width:190px;height:14px;background:#e8f5e9;border-radius:50%;box-shadow:0 4px 10px #0002}
+.sponge{bottom:10px;width:150px;height:50px;background:#5d2e1e;border-radius:0 0 40px 40px/0 0 22px 22px}
+.icing{bottom:50px;width:150px;height:50px;background:#fffaf0;border-radius:40px 40px 20px 20px}
+.wick{bottom:100px;width:8px;height:42px;background:#a8284f;border-radius:4px}
+.flame{bottom:142px;width:16px;height:26px;background:radial-gradient(#fff6b0,#ffb300);
+  border-radius:50% 50% 50% 50%/70% 70% 30% 30%;animation:flick .3s infinite alternate}
+@keyframes flick{to{transform:translateX(-50%) scale(1.1,.92)}}
+.flame.out{opacity:0;transition:opacity .4s}
+
+/* Wish overlay */
+#wish{position:fixed;inset:0;z-index:40;background:rgba(60,15,35,.7);display:flex;
+  align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 1s}
+#wish.show{opacity:1}
+#wish p{font-family:var(--hand);font-size:clamp(2.2rem,9vw,3.2rem);color:#fff;line-height:1.2;text-align:center}
+
+/* Bouquet */
+.bouquet{font-size:9rem;animation:sway 3s ease-in-out infinite}
+
+/* Photos */
+.deck{position:relative;width:min(240px,70vw);height:300px;touch-action:none}
+.card{position:absolute;inset:0;background:#fff;padding:10px 10px 40px;border-radius:6px;
+  box-shadow:0 10px 24px #0003;transition:transform .35s,opacity .35s;cursor:grab}
+.card img,.card .ph{width:100%;height:100%;object-fit:cover;border-radius:3px;display:block;
+  background:linear-gradient(135deg,#f8bbd0,#ffe0b2)}
+.card .cap{position:absolute;bottom:8px;left:0;right:0;font-family:var(--hand);font-size:1.4rem;
+  font-weight:700;color:var(--rose)}
+
+/* Envelope */
+.envelope{position:relative;width:230px;height:150px;cursor:pointer;margin-top:1rem;transition:opacity .6s,transform .6s}
+.envelope.gone{opacity:0;transform:translateY(60px)}
+.env-back{position:absolute;inset:0;background:#f0e6cc;border:2px solid var(--gold);border-radius:4px}
+.pocket{position:absolute;inset:0;background:#fbf4e0;border:2px solid var(--gold);border-radius:4px;
+  clip-path:polygon(0 100%,0 22%,50% 62%,100% 22%,100% 100%)}
+.flap{position:absolute;left:0;top:0;width:100%;height:90px;background:var(--gold);z-index:2;
+  clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s,z-index 0s .3s}
+.flap::after{content:"";position:absolute;inset:0;background:#f4c6c6;clip-path:polygon(3% 3%,97% 3%,50% 92%)}
+.envelope.open .flap{transform:rotateX(180deg);z-index:0}
+
+/* Letter */
+.letter{position:relative;width:min(340px,90vw);transform:rotate(-1.5deg);animation:letterIn .8s ease}
+@keyframes letterIn{from{transform:scale(.3) translateY(80px);opacity:0}}
+.paper{background:var(--cream);padding:1.4rem 1.2rem;border-radius:6px;box-shadow:0 10px 24px #0003;
+  text-align:left;min-height:220px;max-height:calc(100vh - 11rem);max-height:calc(100dvh - 11rem);overflow-y:auto}
+.letter p{font-family:var(--hand);font-size:clamp(1.1rem,4.6vw,1.35rem);line-height:1.4;white-space:pre-line;font-weight:500}
+.heart{position:absolute;top:-12px;right:-12px;width:38px;height:38px;border-radius:50%;
+  background:var(--rose);color:#fff;font-size:1.1rem;box-shadow:0 4px 10px #0003;animation:beat 1s infinite}
+@keyframes beat{50%{transform:scale(1.12)}}
+.tap-hint{position:absolute;top:-6px;right:34px;font-family:var(--hand);font-size:1.4rem;font-weight:700;
+  color:var(--rose);white-space:nowrap;animation:nudge 1s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(6px)}}
+
+/* Gift + final */
+.gift{font-size:5rem;animation:sway 2s ease-in-out infinite}
+.final{display:flex;flex-direction:column;align-items:center;gap:.6rem;background:#fff;
+  padding:1.4rem 1.6rem;border-radius:14px;box-shadow:0 12px 30px #0003;width:min(320px,90vw);animation:letterIn .7s ease}
+.final-img{font-size:3.4rem}
+.final-img img{width:100%;max-height:200px;object-fit:cover;border-radius:10px}
+.love{font-family:var(--hand);font-size:1.9rem;font-weight:700;color:var(--rose)}
+.sub{font-size:.9rem;line-height:1.5}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* Music button */
+.music{position:fixed;top:14px;right:14px;z-index:70;width:40px;height:40px;border-radius:50%;
+  background:#fff;box-shadow:0 4px 12px #0003;font-size:1.1rem}
